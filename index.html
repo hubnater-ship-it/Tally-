@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf8">
+  <meta name="description" content="Create beautiful forms in seconds with Tally, the free form builder that works like a doc.">
+  <title>Tally — The simplest way to create forms</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171717;
+      --muted: #73716e;
+      --soft: #a09d98;
+      --paper: #fbfaf8;
+      --white: #fff;
+      --line: #e9e7e2;
+      --wash: #f3f1ed;
+      --coral: #ff765e;
+      --peach: #ffe3d9;
+      --lavender: #eeebff;
+      --mint: #e5f3ed;
+      --yellow: #fff1c9;
+      --shadow: 0 22px 65px rgba(48, 41, 32, .09), 0 3px 12px rgba(48, 41, 32, .045);
+      --radius: 22px;
+      --page: 1160px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--page), calc(100% - 56px)); margin-inline: auto; }
+
+    .site-header {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(30, 30, 30, .055);
+      background: rgba(251, 250, 248, .9);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 720; letter-spacing: -.055em; }
+    .brand-mark { width: 30px; height: 30px; display: block; flex: none; }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 14px; font-weight: 550; }
+    .nav-links a:not(.button):hover, .text-link:hover { color: #77736e; }
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: -.01em;
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+      cursor: pointer;
+    }
+    .button:hover { background: #333; transform: translateY(-2px); box-shadow: 0 8px 20px #17171720; }
+    .button svg { width: 16px; height: 16px; }
+    .button-light { color: var(--ink); background: white; border: 1px solid var(--line); }
+    .button-light:hover { color: var(--ink); background: #fff; }
+    .nav-cta { min-height: 40px; padding-inline: 16px; font-size: 13px; }
+
+    .hero { position: relative; overflow: hidden; padding: 104px 0 74px; text-align: center; }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 290px;
+      height: 290px;
+      border-radius: 50%;
+      filter: blur(1px);
+      opacity: .48;
+      pointer-events: none;
+    }
+    .hero::before { left: -175px; top: 105px; background: radial-gradient(circle, #ffdfd2 0, #fbfaf8 69%); }
+    .hero::after { right: -170px; top: 35px; background: radial-gradient(circle, #e5e1ff 0, #fbfaf8 70%); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border: 1px solid #e8e4de;
+      border-radius: 99px;
+      color: #66625d;
+      background: #fff9;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #6fbd8b; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      max-width: 850px;
+      margin: 24px auto 18px;
+      font-size: clamp(48px, 7vw, 78px);
+      line-height: 1.035;
+      letter-spacing: -.075em;
+      font-weight: 720;
+    }
+    .hero-copy { max-width: 620px; margin: 0 auto; color: #66635f; font-size: 18px; line-height: 1.65; }
+    .hero-action { margin-top: 30px; }
+    .hero-action .button { min-height: 54px; padding-inline: 23px; font-size: 15px; }
+    .caption { margin-top: 9px; color: #88847e; font-size: 12px; }
+    .hero-art { position: relative; max-width: 815px; margin: 65px auto 0; }
+    .form-window {
+      position: relative;
+      width: min(100%, 735px);
+      min-height: 344px;
+      margin: auto;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid #e8e4de;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      text-align: left;
+      transform: rotate(-1deg);
+    }
+    .window-bar { height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 15px; border-bottom: 1px solid #f0eeea; background: #fdfcfb; }
+    .window-dot { width: 7px; height: 7px; border-radius: 50%; background: #dedbd5; }
+    .form-layout { min-height: 303px; display: grid; grid-template-columns: 1fr 240px; }
+    .editor { padding: 33px 38px; }
+    .editor-label { margin-bottom: 12px; color: #b0aca5; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; }
+    .editor h3 { margin-bottom: 9px; font-size: 25px; letter-spacing: -.045em; }
+    .editor p { margin-bottom: 19px; color: #827e78; font-size: 12px; }
+    .input-mock { margin: 10px 0; padding: 9px 11px; border: 1px solid #eeeae5; border-radius: 6px; color: #aaa59e; font-size: 11px; }
+    .mock-button { display: inline-flex; margin-top: 7px; padding: 8px 13px; border-radius: 5px; background: #222; color: #fff; font-size: 10px; }
+    .form-aside { padding: 28px 21px; border-left: 1px solid #f0eeea; background: #fdfcfb; }
+    .aside-title { margin-bottom: 13px; font-size: 11px; font-weight: 650; }
+    .aside-row { display: flex; align-items: center; gap: 8px; margin: 12px 0; color: #77736d; font-size: 10px; }
+    .check { width: 13px; height: 13px; display: grid; place-items: center; border: 1px solid #dad6d0; border-radius: 3px; color: #73716e; }
+    .ai-pill { display: flex; align-items: center; gap: 7px; width: fit-content; margin-top: 20px; padding: 7px 10px; border: 1px solid #e9e5ff; border-radius: 99px; background: #f8f6ff; color: #7164b9; font-size: 10px; font-weight: 650; }
+    .floating-note { position: absolute; right: 0; bottom: 11px; display: flex; align-items: center; gap: 8px; padding: 11px 14px; border: 1px solid #eeeae4; border-radius: 10px; background: #fff; box-shadow: 0 8px 25px #423b3020; color: #625e58; font-size: 11px; transform: rotate(2deg); }
+    .floating-note span { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: var(--mint); color: #48836b; font-weight: 700; }
+
+    .social-proof { padding: 27px 0 78px; text-align: center; }
+    .social-proof p { margin-bottom: 25px; color: #85817b; font-size: 13px; }
+    .logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(24px, 5vw, 62px); color: #65625e; }
+    .logo-word { font-size: 20px; line-height: 1; font-weight: 680; letter-spacing: -.06em; }
+    .logo-notion { font-family: Georgia, serif; font-weight: 700; letter-spacing: -.04em; }
+    .logo-glovo { font-weight: 760; }
+    .logo-rakuten { letter-spacing: -.04em; }
+    .logo-framer { font-weight: 580; }
+    .logo-make { font-weight: 750; letter-spacing: -.07em; }
+    .logo-ghost { font-family: Georgia, serif; font-weight: 700; }
+
+    .section { padding: 105px 0; }
+    .section + .section { border-top: 1px solid rgba(30, 30, 30, .055); }
+    .section-heading { max-width: 680px; margin: 0 auto 54px; text-align: center; }
+    .section-kicker { margin-bottom: 13px; color: #a09a91; font-size: 11px; font-weight: 680; letter-spacing: .14em; text-transform: uppercase; }
+    .section-heading h2 { margin-bottom: 13px; font-size: clamp(36px, 5vw, 51px); line-height: 1.11; letter-spacing: -.065em; }
+    .section-heading > p:last-child { margin-bottom: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 72px; }
+    .two-col.reverse .copy-col { order: 2; }
+    .two-col.reverse .visual-col { order: 1; }
+    .copy-col h3 { margin-bottom: 13px; font-size: 30px; line-height: 1.2; letter-spacing: -.055em; }
+    .copy-col p { margin-bottom: 18px; color: var(--muted); line-height: 1.72; }
+    .text-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 3px; font-size: 14px; font-weight: 650; }
+    .text-link svg { width: 15px; height: 15px; transition: transform .18s; }
+    .text-link:hover svg { transform: translateX(3px); }
+    .visual {
+      position: relative;
+      min-height: 345px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid #ebe8e3;
+      border-radius: var(--radius);
+      background: var(--wash);
+    }
+    .visual.peach { background: #fff2ec; }
+    .visual.lavender { background: #f1efff; }
+    .visual.mint { background: #eef7f2; }
+    .visual.yellow { background: #fff7df; }
+
+    .unlimited-visual { position: relative; width: 100%; height: 345px; display: grid; place-items: center; }
+    .unlimited-note { position: absolute; display: flex; align-items: center; gap: 12px; padding: 14px 17px; border: 1px solid #ebe7e1; border-radius: 12px; background: #fff; box-shadow: 0 12px 30px #4e423017; font-size: 13px; font-weight: 600; }
+    .unlimited-note strong { display: block; font-size: 20px; letter-spacing: -.04em; }
+    .unlimited-note small { display: block; color: #87827b; font-size: 10px; font-weight: 450; }
+    .unlimited-note.one { left: 14%; top: 19%; transform: rotate(-5deg); }
+    .unlimited-note.two { right: 11%; top: 27%; transform: rotate(4deg); }
+    .unlimited-note.three { left: 25%; bottom: 14%; transform: rotate(3deg); }
+    .round-icon { width: 35px; height: 35px; display: grid; flex: none; place-items: center; border-radius: 10px; background: #f4f2ee; color: #706a62; }
+    .round-icon svg { width: 17px; height: 17px; }
+    .doc-visual { width: min(80%, 340px); padding: 25px; border: 1px solid #e9e5df; border-radius: 12px; background: #fff; box-shadow: 0 15px 40px #403b3014; transform: rotate(1deg); }
+    .doc-label { margin-bottom: 12px; color: #aaa39b; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .doc-title { margin-bottom: 12px; font-size: 20px; font-weight: 680; letter-spacing: -.04em; }
+    .doc-line { height: 7px; margin: 8px 0; border-radius: 5px; background: #efede9; }
+    .doc-line.short { width: 64%; }
+    .doc-option { display: flex; align-items: center; gap: 9px; margin-top: 13px; color: #77736d; font-size: 10px; }
+    .doc-option i { width: 14px; height: 14px; border: 1px solid #dcd7d0; border-radius: 50%; }
+    .doc-ai { position: absolute; right: 4%; bottom: 8%; padding: 10px 13px; border: 1px solid #e9e5ff; border-radius: 10px; background: white; color: #7569b8; font-size: 10px; box-shadow: 0 8px 22px #423b3015; }
+
+    .privacy-strip { display: flex; align-items: center; gap: 12px; width: fit-content; margin-top: 18px; color: #77736d; font-size: 12px; }
+    .privacy-strip svg { width: 18px; height: 18px; color: #5e9d7c; }
+    .testimonial { max-width: 800px; margin: 75px auto 0; padding: 34px 40px; border: 1px solid #eae7e1; border-radius: 16px; background: rgba(255,255,255,.68); text-align: center; }
+    .testimonial blockquote { margin: 0 auto 18px; font-size: clamp(20px, 3vw, 27px); line-height: 1.45; letter-spacing: -.035em; font-weight: 550; }
+    .person { display: flex; align-items: center; justify-content: center; gap: 11px; color: #77736d; font-size: 12px; }
+    .avatar { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #f7dccf; color: #8c5947; font-size: 11px; font-weight: 700; }
+    .person strong { color: var(--ink); font-size: 13px; }
+
+    .feature-shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
+    .feature-item { min-height: 137px; padding: 20px; border: 1px solid #ece9e3; border-radius: 13px; background: rgba(255,255,255,.75); }
+    .feature-item .round-icon { width: 32px; height: 32px; margin-bottom: 13px; background: #f5f3ef; }
+    .feature-item h4 { margin: 0 0 5px; font-size: 14px; letter-spacing: -.02em; }
+    .feature-item p { margin: 0; color: #817d76; font-size: 12px; line-height: 1.55; }
+    .build-visual { width: min(85%, 375px); padding: 24px; border: 1px solid #e8e4de; border-radius: 14px; background: #fff; box-shadow: 0 15px 38px #423b3014; }
+    .build-visual h4 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.045em; }
+    .build-visual p { margin-bottom: 18px; color: #858079; font-size: 11px; }
+    .block-row { display: flex; align-items: center; gap: 9px; margin: 9px 0; padding: 9px 10px; border: 1px solid #f0ede8; border-radius: 7px; color: #6d6963; font-size: 10px; }
+    .block-glyph { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 5px; background: #f7f4ef; color: #827b72; font-weight: 700; }
+    .builder-hint { display: flex; align-items: center; gap: 8px; margin-top: 15px; padding: 9px 11px; border: 1px solid #eee9ff; border-radius: 8px; color: #796cbb; background: #fbfaff; font-size: 10px; }
+
+    .logic-visual { position: relative; width: 100%; height: 345px; }
+    .logic-card { position: absolute; width: 210px; padding: 18px; border: 1px solid #e9e5df; border-radius: 12px; background: white; box-shadow: 0 12px 28px #40382d12; }
+    .logic-card.first { left: 8%; top: 14%; transform: rotate(-3deg); }
+    .logic-card.second { right: 8%; bottom: 12%; transform: rotate(3deg); }
+    .logic-tag { display: inline-block; margin-bottom: 11px; padding: 4px 7px; border-radius: 5px; background: #f2efff; color: #7568b8; font-size: 9px; font-weight: 650; }
+    .logic-card strong { display: block; margin-bottom: 9px; font-size: 13px; }
+    .logic-answer { padding: 8px; border: 1px solid #eeeae5; border-radius: 6px; color: #8d8881; font-size: 10px; }
+    .logic-connector { position: absolute; left: 43%; top: 42%; width: 22%; height: 1px; border-top: 2px dashed #c3b9eb; transform: rotate(17deg); }
+    .logic-connector::after { content: ""; position: absolute; right: -1px; top: -5px; border: 4px solid transparent; border-left-color: #b3a7e4; }
+    .logic-ai { position: absolute; left: 36%; bottom: 12%; padding: 8px 11px; border-radius: 8px; background: #fff; color: #7568b8; box-shadow: 0 6px 19px #40382d12; font-size: 10px; }
+    .example-url { display: inline-block; margin-top: 10px; padding: 7px 10px; border: 1px solid #e9e4dc; border-radius: 7px; color: #77716a; background: #fff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
+
+    .quote-mini { margin-top: 52px; padding: 28px 32px; border-left: 2px solid #e7d9ca; color: #5f5a54; font-size: 18px; line-height: 1.55; }
+    .quote-mini p { margin-bottom: 12px; }
+    .quote-mini strong { display: block; color: var(--ink); font-size: 12px; }
+    .quote-mini span { display: block; color: #89847d; font-size: 11px; }
+    .design-visual { width: min(82%, 350px); min-height: 250px; padding: 25px; border: 1px solid #e7e3dd; border-radius: 14px; background: white; box-shadow: 0 15px 38px #423b3014; }
+    .design-cover { height: 77px; display: grid; place-items: center; border-radius: 8px; background: linear-gradient(130deg, #f8bd9f, #f2d5a5 55%, #c3d7c5); color: #fff; font-size: 11px; font-weight: 650; letter-spacing: .1em; }
+    .design-title { margin: 15px 0 6px; font-size: 17px; font-weight: 700; letter-spacing: -.04em; }
+    .design-caption { color: #8b867f; font-size: 10px; }
+    .design-field { margin-top: 14px; padding: 9px 10px; border: 1px solid #ece9e4; border-radius: 6px; color: #aaa49b; font-size: 10px; }
+    .palette { display: flex; gap: 8px; margin-top: 14px; }
+    .swatch { width: 16px; height: 16px; border-radius: 50%; background: #f3c1a8; }
+    .swatch:nth-child(2) { background: #d6c9ff; }
+    .swatch:nth-child(3) { background: #a9d8bd; }
+    .swatch:nth-child(4) { background: #f4d276; }
+    .design-tools { position: absolute; right: 6%; bottom: 11%; display: flex; gap: 7px; padding: 9px; border: 1px solid #ebe7e1; border-radius: 10px; background: #fff; box-shadow: 0 8px 24px #423b3015; }
+    .tool-dot { width: 21px; height: 21px; border-radius: 6px; background: #f8eee8; }
+    .tool-dot:nth-child(2) { background: #f0edff; }
+    .tool-dot:nth-child(3) { background: #e8f4ec; }
+
+    .share-visual { width: min(86%, 390px); }
+    .share-card { padding: 23px; border: 1px solid #e8e4de; border-radius: 14px; background: white; box-shadow: 0 15px 38px #423b3014; }
+    .share-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 15px; border-bottom: 1px solid #f0ede9; color: #77716a; font-size: 11px; }
+    .share-link { margin: 17px 0; padding: 11px; border: 1px solid #ebe7e1; border-radius: 7px; background: #fcfbf9; color: #726d66; font-size: 11px; }
+    .share-buttons { display: flex; gap: 8px; }
+    .share-chip { padding: 8px 10px; border: 1px solid #ebe7e1; border-radius: 6px; color: #6d6861; font-size: 10px; }
+    .embed-preview { position: absolute; right: 4%; bottom: 9%; width: 170px; padding: 11px; border: 1px solid #e8e4de; border-radius: 9px; background: white; box-shadow: 0 10px 25px #423b3014; transform: rotate(4deg); }
+    .embed-preview .mini-line { height: 5px; margin: 6px 0; border-radius: 4px; background: #efede9; }
+    .embed-preview .mini-submit { width: 50px; height: 15px; margin-top: 8px; border-radius: 4px; background: #222; }
+
+    .close-cta { padding: 95px 0 100px; text-align: center; }
+    .cta-panel { position: relative; overflow: hidden; padding: 70px 28px; border: 1px solid #eee9e2; border-radius: 23px; background: linear-gradient(135deg, #fff4ed, #faf7ff 60%, #f6f7f2); }
+    .cta-panel::before, .cta-panel::after { content: ""; position: absolute; width: 210px; height: 210px; border-radius: 50%; background: #ffdbcb66; filter: blur(2px); }
+    .cta-panel::before { left: -100px; top: -120px; }
+    .cta-panel::after { right: -90px; bottom: -135px; background: #dcd6ff66; }
+    .cta-panel > * { position: relative; z-index: 1; }
+    .cta-panel h2 { margin: 0 auto 13px; font-size: clamp(34px, 5vw, 50px); line-height: 1.1; letter-spacing: -.065em; }
+    .cta-panel p { margin-bottom: 24px; color: #77716a; }
+    .site-footer { padding: 35px 0 45px; border-top: 1px solid var(--line); }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer-brand { font-size: 17px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 22px; color: #77736d; font-size: 12px; }
+    .copyright { color: #99948c; font-size: 11px; }
+
+    .help-button {
+      position: fixed;
+      z-index: 20;
+      right: 24px;
+      bottom: 22px;
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: #191919;
+      color: white;
+      box-shadow: 0 7px 23px #17171730;
+      font-size: 23px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    .help-button:hover { transform: translateY(-2px); background: #333; }
+    .help-menu {
+      position: fixed;
+      z-index: 19;
+      right: 24px;
+      bottom: 86px;
+      width: 268px;
+      padding: 8px;
+      border: 1px solid #e8e5e0;
+      border-radius: 13px;
+      background: white;
+      box-shadow: 0 14px 45px #28231d24;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px) scale(.98);
+      transform-origin: bottom right;
+      transition: opacity .16s ease, transform .16s ease, visibility .16s;
+    }
+    .help-menu.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+    .help-menu a { min-height: 40px; display: flex; align-items: center; gap: 11px; padding: 0 10px; border-radius: 7px; color: #383633; font-size: 13px; }
+    .help-menu a:hover { background: #f6f5f3; }
+    .help-menu svg { width: 16px; height: 16px; color: #77736d; }
+    .help-divider { height: 1px; margin: 6px 7px; background: #eeece8; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, var(--page)); }
+      .site-header { height: 68px; }
+      .nav-links { gap: 16px; }
+      .nav-links a:first-child { display: none; }
+      .nav-cta { min-height: 38px; }
+      .hero { padding: 80px 0 52px; }
+      .hero-copy { font-size: 16px; }
+      .hero-art { margin-top: 47px; }
+      .form-layout { grid-template-columns: 1fr 190px; }
+      .editor { padding: 25px; }
+      .form-aside { padding: 23px 15px; }
+      .section { padding: 78px 0; }
+      .two-col { gap: 38px; }
+      .visual { min-height: 310px; }
+      .unlimited-visual, .logic-visual { height: 310px; }
+      .feature-shelf { gap: 10px; }
+      .feature-item { padding: 15px; }
+    }
+    @media (max-width: 580px) {
+      .wrap { width: calc(100% - 32px); }
+      .nav { gap: 12px; }
+      .brand { font-size: 19px; }
+      .brand-mark { width: 27px; height: 27px; }
+      .nav-links { gap: 12px; font-size: 12px; }
+      .nav-links a:nth-child(2) { display: none; }
+      .nav-cta { min-height: 36px; padding-inline: 12px; font-size: 12px; }
+      .hero { padding-top: 67px; }
+      .hero h1 { margin-top: 22px; font-size: clamp(43px, 13vw, 60px); }
+      .hero-copy { max-width: 440px; font-size: 15px; }
+      .form-window { min-height: 300px; }
+      .form-layout { min-height: 260px; grid-template-columns: 1fr; }
+      .editor { padding: 24px 23px; }
+      .editor h3 { font-size: 21px; }
+      .form-aside { display: none; }
+      .floating-note { right: -4px; bottom: -17px; }
+      .social-proof { padding-bottom: 58px; }
+      .social-proof p { max-width: 290px; margin-inline: auto; line-height: 1.6; }
+      .logos { gap: 19px 26px; }
+      .logo-word { font-size: 17px; }
+      .section { padding: 65px 0; }
+      .section-heading { margin-bottom: 36px; }
+      .section-heading h2 { font-size: 38px; }
+      .section-heading > p:last-child { font-size: 15px; }
+      .two-col { grid-template-columns: 1fr; gap: 27px; }
+      .two-col.reverse .copy-col, .two-col.reverse .visual-col { order: initial; }
+      .copy-col h3 { font-size: 27px; }
+      .visual { min-height: 290px; }
+      .unlimited-visual, .logic-visual { height: 290px; }
+      .unlimited-note { padding: 11px 12px; font-size: 11px; }
+      .unlimited-note strong { font-size: 17px; }
+      .unlimited-note.one { left: 5%; top: 15%; }
+      .unlimited-note.two { right: 4%; top: 31%; }
+      .unlimited-note.three { left: 17%; bottom: 12%; }
+      .feature-shelf { grid-template-columns: 1fr 1fr; }
+      .feature-item { min-height: 128px; }
+      .testimonial { margin-top: 50px; padding: 27px 21px; }
+      .quote-mini { margin-top: 35px; padding: 22px 19px; font-size: 16px; }
+      .logic-card { width: 180px; padding: 14px; }
+      .logic-card.first { left: 3%; }
+      .logic-card.second { right: 3%; }
+      .logic-connector { left: 40%; width: 20%; }
+      .logic-ai { left: 31%; }
+      .design-visual { width: 88%; }
+      .embed-preview { right: 1%; }
+      .close-cta { padding: 65px 0; }
+      .cta-panel { padding: 56px 18px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+      .footer-links { gap: 14px 19px; }
+      .help-button { right: 16px; bottom: 16px; width: 48px; height: 48px; }
+      .help-menu { right: 16px; bottom: 75px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Tally home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <g fill="#111111">
+            <ellipse cx="20" cy="8.1" rx="3.25" ry="7.1"/>
+            <ellipse cx="31.3" cy="16.3" rx="3.25" ry="7.1" transform="rotate(72 31.3 16.3)"/>
+            <ellipse cx="27" cy="29.7" rx="3.25" ry="7.1" transform="rotate(144 27 29.7)"/>
+            <ellipse cx="13" cy="29.7" rx="3.25" ry="7.1" transform="rotate(216 13 29.7)"/>
+            <ellipse cx="8.7" cy="16.3" rx="3.25" ry="7.1" transform="rotate(288 8.7 16.3)"/>
+          </g>
+        </svg>
+        <span>Tally</span>
+      </a>
+      <div class="nav-links">
+        <a href="https://tally.so/pricing">Pricing</a>
+        <a href="login.html">Log in</a>
+        <a href="signup.html">Sign up</a>
+        <a class="button nav-cta" href="signup.html">Create form <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Forms made for everyone</div>
+        <h1>The simplest way to create forms</h1>
+        <p class="hero-copy">Say goodbye to boring forms and surveys. Meet Tally — the free, intuitive form builder you’ve been looking for.</p>
+        <div class="hero-action">
+          <a class="button" href="signup.html">Create a free form <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="caption">No signup required</div>
+        </div>
+
+        <div class="hero-art" aria-label="Preview of a form being created in Tally">
+          <div class="form-window">
+            <div class="window-bar"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span></div>
+            <div class="form-layout">
+              <div class="editor">
+                <div class="editor-label">New form · Draft</div>
+                <h3>Let's plan something great</h3>
+                <p>Tell us a little about what you have in mind.</p>
+                <div class="input-mock">Your name</div>
+                <div class="input-mock">you@example.com</div>
+                <span class="mock-button">Continue →</span>
+              </div>
+              <aside class="form-aside">
+                <div class="aside-title">Add a block</div>
+                <div class="aside-row"><span class="check">T</span> Text</div>
+                <div class="aside-row"><span class="check">✓</span> Multiple choice</div>
+                <div class="aside-row"><span class="check">□</span> Short answer</div>
+                <div class="aside-row"><span class="check">↗</span> File upload</div>
+                <div class="ai-pill">✦ &nbsp; Build with AI</div>
+              </aside>
+            </div>
+          </div>
+          <div class="floating-note"><span>✓</span> Your form is ready to share</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="social-proof wrap" aria-label="Teams using Tally">
+      <p>Powering 2,500,000+ teams at the world’s best companies</p>
+      <div class="logos" aria-label="Notion, Glovo, Rakuten, Framer, Make, and Ghost">
+        <span class="logo-word logo-notion">Notion</span>
+        <span class="logo-word logo-glovo">Glovo</span>
+        <span class="logo-word logo-rakuten">Rakuten</span>
+        <span class="logo-word logo-framer">Framer</span>
+        <span class="logo-word logo-make">Make</span>
+        <span class="logo-word logo-ghost">Ghost</span>
+      </div>
+    </section>
+
+    <section class="section" id="builder">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">A better way to ask</p>
+          <h2>A form builder like no other</h2>
+          <p>Tally makes it simple for anyone to build free online forms. No need to code — just type like you would in a doc, or create forms with AI.</p>
+        </div>
+        <div class="two-col">
+          <div class="copy-col">
+            <h3>Unlimited forms and submissions for free</h3>
+            <p>Paywalls getting in the way? Not anymore. Tally gives you unlimited forms and submissions, completely free, as long as you stay within our fair usage guidelines.</p>
+            <a class="text-link" href="https://tally.so/pricing">Explore pricing <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="visual peach">
+            <div class="unlimited-visual">
+              <div class="unlimited-note one"><span class="round-icon">↗</span><span><strong>Unlimited</strong><small>forms to create</small></span></div>
+              <div class="unlimited-note two"><span class="round-icon">✓</span><span><strong>Unlimited</strong><small>responses to collect</small></span></div>
+              <div class="unlimited-note three"><span class="round-icon">♡</span><span><strong>Free</strong><small>to get started</small></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="two-col reverse" style="margin-top: 78px">
+          <div class="copy-col">
+            <h3>Just start typing</h3>
+            <p>Tally is an online form builder that works like a text document. Type and insert blocks, just as in Notion. Or ask Tally AI, Claude, ChatGPT or any other AI assistant to build your form.</p>
+            <a class="text-link" href="signup.html">Try the form editor <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="visual lavender">
+            <div class="doc-visual">
+              <div class="doc-label">Your form, your way</div>
+              <div class="doc-title">What brings you here?</div>
+              <div class="doc-line"></div>
+              <div class="doc-line short"></div>
+              <div class="doc-option"><i></i> I have a project in mind</div>
+              <div class="doc-option"><i></i> I'm just exploring</div>
+              <div class="doc-ai">✦ &nbsp; Make this a question</div>
+            </div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-top: 78px">
+          <div class="copy-col">
+            <h3>Privacy-friendly form builder</h3>
+            <p>Your data privacy and security are our top priorities. We are GDPR compliant and treat your data with care and confidentiality. Tally is hosted in Europe, we don’t use cookie-tracking, and all form data is securely stored, and encrypted both in transit and at rest. <a class="text-link" href="https://tally.so/help">Learn more about Tally &amp; GDPR <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+            <div class="privacy-strip"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-3 8-7 10-4-2-7-5.3-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Privacy first, always.</div>
+          </div>
+          <div class="visual mint">
+            <div class="doc-visual" style="width:min(78%,330px);transform:rotate(-1deg)">
+              <div class="doc-label">Your privacy matters</div>
+              <div class="doc-title">Thoughtful by design</div>
+              <div class="doc-option"><i style="border-color:#9fcab0;background:#e8f5ed"></i> Secure data storage</div>
+              <div class="doc-option"><i style="border-color:#9fcab0;background:#e8f5ed"></i> No cookie tracking</div>
+              <div class="doc-option"><i style="border-color:#9fcab0;background:#e8f5ed"></i> Built with privacy in mind</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <blockquote>“Loving Tally! Not sure why I only started using it now, so good!”</blockquote>
+          <div class="person"><span class="avatar">BL</span><span><strong>Ben Lang</strong><br>Building SpaceXAI, previously at Notion</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">Simple on the surface, more underneath</p>
+          <h2>Simple but powerful</h2>
+          <p>Advanced features packed in a simple form builder. It couldn’t be easier to create forms that convert.</p>
+        </div>
+        <div class="two-col">
+          <div class="copy-col">
+            <h3>Build any form in seconds</h3>
+            <p>Easily create online forms using our wide range of free input blocks. Collect contact info, files, signatures, payments, and much more. Build everything from surveys to quizzes to lead generation forms, or describe what you need and let Tally AI build it.</p>
+            <a class="text-link" href="signup.html">Start building for free <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="visual yellow">
+            <div class="build-visual">
+              <h4>Customer feedback</h4>
+              <p>Let us know how we're doing.</p>
+              <div class="block-row"><span class="block-glyph">Aa</span> What's your name?</div>
+              <div class="block-row"><span class="block-glyph">☆</span> How was your experience?</div>
+              <div class="builder-hint">✦ &nbsp; Create a feedback form with AI</div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-shelf">
+          <article class="feature-item"><span class="round-icon">↗</span><h4>Contact info.</h4><p>Collect names, addresses, phone numbers, verified emails &amp; links.</p></article>
+          <article class="feature-item"><span class="round-icon">$</span><h4>Accept payments.</h4><p>Sell products and tickets with Stripe, with no extra fees on top.</p></article>
+          <article class="feature-item"><span class="round-icon">✎</span><h4>Signatures.</h4><p>Collect e-signatures and download a branded PDF.</p></article>
+          <article class="feature-item"><span class="round-icon">☆</span><h4>Ratings &amp; scales.</h4><p>Collect opinions with ratings, rankings, linear scales, matrix, NPS and CSAT questions.</p></article>
+          <article class="feature-item"><span class="round-icon">↑</span><h4>File uploads.</h4><p>Collect images, PDFs, video and audio files.</p></article>
+          <article class="feature-item"><span class="round-icon">◷</span><h4>Date &amp; Time.</h4><p>Allow respondents to easily select date and time.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="intelligence">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">A more personal experience</p>
+          <h2>Craft intelligent forms</h2>
+          <p>Our smart features make it easy to turn your forms into a tailored experience for every respondent.</p>
+        </div>
+        <div class="two-col">
+          <div class="copy-col">
+            <h3>Conditional logic</h3>
+            <p>Build dynamic forms that adapt to every answer. Show or hide questions and pages, jump to any page, and combine conditions with AND/OR. Or just describe the logic, and Tally AI sets it up.</p>
+            <a class="text-link" href="signup.html">Explore conditional logic <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="visual lavender">
+            <div class="logic-visual">
+              <div class="logic-card first"><span class="logic-tag">IF · Answer is “Yes”</span><strong>Do you have a project?</strong><div class="logic-answer">Yes, tell me more</div></div>
+              <span class="logic-connector"></span>
+              <div class="logic-card second"><span class="logic-tag" style="background:#edf7f0;color:#579373">THEN · Show question</span><strong>What's your timeline?</strong><div class="logic-answer">Choose a date</div></div>
+              <div class="logic-ai">✦ &nbsp; Describe your logic</div>
+            </div>
+          </div>
+        </div>
+        <div class="two-col reverse" style="margin-top: 78px">
+          <div class="copy-col">
+            <h3>Calculations</h3>
+            <p>Use variables to create dynamic content and calculate values, scores, and prices with formulas. Or ask Tally AI to do it for you.</p>
+          </div>
+          <div class="visual peach">
+            <div class="build-visual" style="width:min(82%,360px)">
+              <div class="doc-label">Estimate builder</div>
+              <div class="block-row"><span class="block-glyph">×</span> Hours <span style="margin-left:auto">4</span></div>
+              <div class="block-row"><span class="block-glyph">×</span> Hourly rate <span style="margin-left:auto">$80</span></div>
+              <div class="builder-hint">= &nbsp; Estimated total &nbsp; <strong style="margin-left:auto;color:#4e8c69">$320</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="two-col" style="margin-top: 78px">
+          <div class="copy-col">
+            <h3>Hidden fields</h3>
+            <p>Pass data to your form with URL parameters. Pre-fill answers, track UTM parameters or personalize the form with data you already have.</p>
+            <span class="example-url">tally.so/r/3qDpEY?name=Lucy</span>
+          </div>
+          <div class="visual mint">
+            <div class="build-visual" style="width:min(78%,340px)">
+              <div class="doc-label">Personalized welcome</div>
+              <h4>Hi, Lucy! 👋</h4>
+              <p>We’re glad you’re here. Let’s get started.</p>
+              <div class="block-row"><span class="block-glyph">Aa</span> Your email address</div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-shelf">
+          <article class="feature-item"><span class="round-icon">Aa</span><h4>Answer piping.</h4><p>Mention answers from questions to personalize your form.</p></article>
+          <article class="feature-item"><span class="round-icon">✉</span><h4>Email notifications.</h4><p>Send tailored emails to yourself and respondents.</p></article>
+          <article class="feature-item"><span class="round-icon">↗</span><h4>Redirect on completion.</h4><p>Send respondents to any web page after they submit.</p></article>
+          <article class="feature-item"><span class="round-icon">⤨</span><h4>Randomize answers.</h4><p>Avoid biased data by showing answer options in a random order.</p></article>
+          <article class="feature-item"><span class="round-icon">◌</span><h4>Partial submissions.</h4><p>Capture unfinished form submissions.</p></article>
+          <article class="feature-item"><span class="round-icon">✓</span><h4>reCAPTCHA.</h4><p>Protect your forms from spam and bots, or restrict access with a password.</p></article>
+        </div>
+        <div class="quote-mini">
+          <p>“Tally is my go-to platform to collect customer info and emails with custom designed forms.”</p>
+          <strong>Oliur</strong><span>Designer, Creator, YouTuber</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="design">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">Make it feel like yours</p>
+          <h2>Make forms uniquely yours</h2>
+          <p>Easily customize the design and layout to fit any form to your brand.</p>
+        </div>
+        <div class="two-col">
+          <div class="copy-col">
+            <h3>Customize your form</h3>
+            <p>Start from a theme or design your own. Pick colors and fonts, add your logo and cover image, and fine-tune everything from page width, inputs and buttons down to corner radius and spacing.</p>
+          </div>
+          <div class="visual peach">
+            <div class="design-visual">
+              <div class="design-cover">YOUR BRAND</div>
+              <div class="design-title">A little about you</div>
+              <div class="design-caption">We'd love to learn more.</div>
+              <div class="design-field">Your answer</div>
+              <div class="palette"><i class="swatch"></i><i class="swatch"></i><i class="swatch"></i><i class="swatch"></i></div>
+            </div>
+            <div class="design-tools"><span class="tool-dot"></span><span class="tool-dot"></span><span class="tool-dot"></span></div>
+          </div>
+        </div>
+        <div class="feature-shelf">
+          <article class="feature-item"><span class="round-icon">✦</span><h4>AI brand styling.</h4><p>Let Tally AI match your brand from your website or a screenshot.</p></article>
+          <article class="feature-item"><span class="round-icon">‹›</span><h4>Custom CSS.</h4><p>Inject custom CSS to fully control your form design.</p></article>
+          <article class="feature-item"><span class="round-icon">▥</span><h4>Column layout.</h4><p>Display content side-by-side using columns.</p></article>
+          <article class="feature-item"><span class="round-icon">▤</span><h4>Multi-page forms.</h4><p>Create a single-page or multi-page form.</p></article>
+          <article class="feature-item"><span class="round-icon">▶</span><h4>Embed online content.</h4><p>Embed YouTube, Calendly, Maps, and more.</p></article>
+          <article class="feature-item"><span class="round-icon">文</span><h4>Multilingual forms.</h4><p>Let respondents fill out your form in their own language.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sharing">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">Wherever your audience is</p>
+          <h2>Share with your audience</h2>
+          <p>Tailor how you share and display forms to connect with your audience across platforms.</p>
+        </div>
+        <div class="two-col">
+          <div class="copy-col">
+            <h3>Embed</h3>
+            <p>Embed your forms in your website, landing page or Notion. Whether you use Webflow, Framer, Canva, WordPress or an AI builder, add your form with a copy-paste or a single click, then customize how it appears to fit your page.</p>
+            <a class="text-link" href="signup.html">Make your first form <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="visual yellow">
+            <div class="share-visual">
+              <div class="share-card">
+                <div class="share-top"><span>Share your form</span><span>↗</span></div>
+                <div class="share-link">tally.so/r/your-form <span style="float:right">▢</span></div>
+                <div class="share-buttons"><span class="share-chip">Copy link</span><span class="share-chip">Embed</span><span class="share-chip">Share</span></div>
+              </div>
+            </div>
+            <div class="embed-preview"><div class="mini-line" style="width:60%"></div><div class="mini-line"></div><div class="mini-line" style="width:80%"></div><div class="mini-submit"></div></div>
+          </div>
+        </div>
+        <div class="feature-shelf">
+          <article class="feature-item"><span class="round-icon">↗</span><h4>Share a direct link.</h4><p>Give every form its own easy-to-share web address.</p></article>
+          <article class="feature-item"><span class="round-icon">▣</span><h4>Embed anywhere.</h4><p>Bring your form into the pages and tools you already use.</p></article>
+          <article class="feature-item"><span class="round-icon">▱</span><h4>Choose your layout.</h4><p>Present your form as a page or a compact embed.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="close-cta" id="pricing">
+      <div class="wrap">
+        <div class="cta-panel">
+          <p class="section-kicker">Your next great form starts here</p>
+          <h2>Ready to make a form?</h2>
+          <p>Start with a blank page, a template, or a little help from AI.</p>
+          <a class="button" href="signup.html">Create a free form <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="caption">No signup required</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <a class="brand footer-brand" href="#" aria-label="Tally home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <g fill="#888888">
+            <ellipse cx="20" cy="8.1" rx="3.25" ry="7.1"/>
+            <ellipse cx="31.3" cy="16.3" rx="3.25" ry="7.1" transform="rotate(72 31.3 16.3)"/>
+            <ellipse cx="27" cy="29.7" rx="3.25" ry="7.1" transform="rotate(144 27 29.7)"/>
+            <ellipse cx="13" cy="29.7" rx="3.25" ry="7.1" transform="rotate(216 13 29.7)"/>
+            <ellipse cx="8.7" cy="16.3" rx="3.25" ry="7.1" transform="rotate(288 8.7 16.3)"/>
+          </g>
+        </svg><span>Tally</span>
+      </a>
+      <div class="footer-links">
+        <a href="https://tally.so/pricing">Pricing</a>
+        <a href="https://tally.so/help">Help center</a>
+        <a href="login.html">Log in</a>
+        <a href="signup.html">Sign up</a>
+      </div>
+      <span class="copyright">© Tally</span>
+    </div>
+  </footer>
+
+  <div class="help-menu" id="helpMenu" role="menu" aria-label="Help and resources">
+    <a role="menuitem" href="https://tally.so/help">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z" stroke="currentColor" stroke-width="1.5"/><path d="M7.9 7.7a2.1 2.1 0 1 1 3.6 1.5c-.9.8-1.5 1.1-1.5 2.3M10 14h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Help center
+    </a>
+    <a role="menuitem" href="mailto:support@tally.so">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9Z" stroke="currentColor" stroke-width="1.5"/><path d="m4 5 6 5 6-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Contact support
+    </a>
+    <div class="help-divider" role="separator"></div>
+    <a role="menuitem" href="https://tally.so/changelog">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4.5h12v11H4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 8h6M7 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="m13.5 3 1 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      What's new
+    </a>
+    <a role="menuitem" href="https://tally.so/roadmap">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16V4m0 1h9l-1.5 2L13 9H4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Roadmap
+    </a>
+    <a role="menuitem" href="https://tally.so/feature-requests">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Feature requests
+    </a>
+  </div>
+  <button class="help-button" id="helpButton" type="button" aria-label="Open help menu" aria-expanded="false" aria-controls="helpMenu">?</button>
+
+  <script>
+    (() => {
+      const helpButton = document.getElementById("helpButton");
+      const helpMenu = document.getElementById("helpMenu");
+
+      function setHelpMenu(open) {
+        helpMenu.classList.toggle("open", open);
+        helpButton.setAttribute("aria-expanded", String(open));
+        helpButton.setAttribute("aria-label", open ? "Close help menu" : "Open help menu");
+      }
+
+      helpButton.addEventListener("click", () => {
+        setHelpMenu(helpButton.getAttribute("aria-expanded") !== "true");
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!helpMenu.contains(event.target) && !helpButton.contains(event.target)) {
+          setHelpMenu(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          setHelpMenu(false);
+          helpButton.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
